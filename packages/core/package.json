@@ -1,0 +1,15 @@
+{
+  "name": "@costia/core",
+  "version": "2.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@costia/types": "2.0.0",
+    "@costia/utils": "2.0.0"
+  }
+}

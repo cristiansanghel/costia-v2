@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: costia
+      POSTGRES_PASSWORD: costia
+      POSTGRES_DB: costia_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U costia -d costia_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://costia:costia@db:5432/costia_dev
+      JWT_SECRET: dev_secret_change_in_prod_min_32chars
+      JWT_REFRESH_SECRET: dev_refresh_secret_change_in_prod
+      OCR_PROVIDER: mock
+      SCRAPER_MODE: mock
+      CORS_ORIGIN: http://localhost:5175
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      MARKET_AVERAGE_ELECTRIC: "0.85"
+      MARKET_AVERAGE_GAS: "0.28"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    environment:
+      VITE_API_TARGET: http://backend:3000
+    ports:
+      - "5175:5173"
+    depends_on:
+      - backend
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:3000
+    depends_on:
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
+volumes:
+  postgres_data:

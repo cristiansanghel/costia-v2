@@ -1,0 +1,19 @@
+ Container costiav2-db-1 Running 
+ Container costiav2-backend-1 Running 
+ Container costiav2-worker-1 Running 
+ Container costiav2-frontend-1 Running 
+Attaching to backend-1, db-1, frontend-1, worker-1
+ Container costiav2-db-1 Waiting 
+ Container costiav2-db-1 Healthy 
+ Container costiav2-db-1 Waiting 
+ Container costiav2-db-1 Healthy 
+backend-1  | [32mPOST /api/analysis/analyze 200[0m 39ms
+db-1       | 2026-04-06 21:22:46.809 UTC [27] LOG:  checkpoint starting: time
+db-1       | 2026-04-06 21:22:47.701 UTC [27] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.866 s, sync=0.013 s, total=0.893 s; sync files=10, longest=0.010 s, average=0.002 s; distance=11 kB, estimate=11 kB
+backend-1  | [32mPOST /api/analysis/analyze 200[0m 21ms
+backend-1  | [32mPOST /api/analysis/analyze 200[0m 19ms
+backend-1  | [32mPOST /api/analysis/analyze 200[0m 20ms
+backend-1  | [32mPOST /api/leads 201[0m 34ms
+db-1       | 2026-04-06 21:32:46.330 UTC [27] LOG:  checkpoint starting: time
+db-1       | 2026-04-06 21:32:47.658 UTC [27] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.299 s, sync=0.012 s, total=1.329 s; sync files=9, longest=0.009 s, average=0.002 s; distance=1 kB, estimate=10 kB
+unexpected EOF
